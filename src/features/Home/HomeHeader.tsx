@@ -1,13 +1,12 @@
 import { createStaticStyles, cx, Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
-import { useTranslation } from 'react-i18next';
 
-import { useUserStore } from '@/store/user';
-import { authSelectors, userProfileSelectors } from '@/store/user/slices/auth/selectors';
 import { densityVars } from '@/styles/densityVars';
 
 import AgentSelect from './AgentSelect';
-import { getGreetingKey } from './greeting';
+
+/* Custom top slogan shown on the home/chat landing page. */
+const HOME_SLOGAN = '你的专属咸菜AI助手';
 
 const styles = createStaticStyles(({ css }) => ({
   root: css`
@@ -44,15 +43,6 @@ interface HomeHeaderProps {
 }
 
 const HomeHeader = memo<HomeHeaderProps>(({ centered }) => {
-  const { t } = useTranslation('home');
-  const displayName = useUserStore(userProfileSelectors.displayUserName);
-  const isLogin = useUserStore(authSelectors.isLogin);
-
-  const greetingKey = getGreetingKey(new Date().getHours());
-  const greeting = isLogin
-    ? t(`dashboard.greeting.${greetingKey}`, { name: displayName })
-    : t(`dashboard.greeting.${greetingKey}Guest`);
-
   return (
     // The switcher names who speaks and the greeting answers right below it, so
     // the pair reads as one block. The minimal layout's lift math (MINIMAL_LIFT)
@@ -60,7 +50,7 @@ const HomeHeader = memo<HomeHeaderProps>(({ centered }) => {
     <Flexbox className={cx(styles.root, !centered && styles.dashboard)} gap={8} justify={'center'}>
       <AgentSelect />
       <Text as={'h1'} className={styles.greeting} weight={600}>
-        {greeting}
+        {HOME_SLOGAN}
       </Text>
     </Flexbox>
   );

@@ -78,6 +78,23 @@ html.desktop[data-theme='light'] body {
   background-color: color-mix(in srgb, var(--lobe-color-bg-layout) 70%, transparent);
 }
 
+/* ── Custom cream (米白色) theme ─────────────────────────────────────────────
+   Warm off-white surfaces for the whole interface in light mode. These are
+   `--lobe-*` design tokens, so components pick them up without per-file edits.
+   Scoped to light theme; dark mode keeps its original palette. */
+html[data-theme='light'] {
+  --lobe-color-bg-layout: #f6f3ec;
+  --lobe-color-bg-container: #fdfbf6;
+  --lobe-color-bg-container-secondary: #f8f5ee;
+  --lobe-color-bg-elevated: #fffdf8;
+  --lobe-color-bg-base: #fdfbf6;
+  --lobe-color-border-bg: #fdfbf6;
+  --lobe-color-border: #e7e1d4;
+  --lobe-color-border-secondary: #efeae0;
+  --lobe-color-fill-tertiary: rgba(90, 74, 50, 0.04);
+  --lobe-color-fill-secondary: rgba(90, 74, 50, 0.07);
+}
+
 /* @-mention blue-violet (src/styles/mention.stylex.ts). The geekblue/purple scale vars keep one
    value across themes, so dark mode lifts the text toward colorText and deepens the tint. */
 html {

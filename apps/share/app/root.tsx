@@ -43,7 +43,7 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) =>
   });
 
 const bodyBackground = `
-html body { background: #f8f8f8; }
+html body { background: #f6f3ec; }
 html[data-theme='dark'] body { background-color: #000; }
 `;
 
