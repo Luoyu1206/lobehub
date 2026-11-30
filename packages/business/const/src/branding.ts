@@ -4,8 +4,8 @@
 
 export const LOBE_CHAT_CLOUD = 'LobeHub Cloud';
 
-export const BRANDING_NAME = 'LobeHub';
-export const BRANDING_LOGO_URL = '';
+export const BRANDING_NAME = '咸菜AI';
+export const BRANDING_LOGO_URL = '/logo.png';
 
 /**
  * Display name of the built-in default assistant (the inbox agent).
@@ -16,7 +16,7 @@ export const BRANDING_LOGO_URL = '';
  * `DEFAULT_INBOX_TITLE` and the i18n brand post-processor, so overriding this
  * one constant renames the assistant everywhere.
  */
-export const BRANDING_INBOX_TITLE = 'Lobe AI';
+export const BRANDING_INBOX_TITLE = '咸菜AI';
 
 export const ORG_NAME = 'LobeHub';
 
